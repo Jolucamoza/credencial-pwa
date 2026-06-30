@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Credencial Virtual</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Credencial de Identificación Virtual</h1>
+  </header>
+
+  <main>
+    <section id="scanner">
+      <h2>Escanear QR</h2>
+      <video id="video" playsinline></video>
+      <canvas id="canvas" hidden></canvas>
+      <button id="btnStart">Iniciar cámara</button>
+      <button id="btnStop" disabled>Detener cámara</button>
+      <p id="scanResult"></p>
+    </section>
+
+    <section id="credencial">
+      <h2>Datos de la persona</h2>
+      <div class="card" id="cardPersona">
+        <img id="fotoPersona" alt="Foto" />
+        <div class="info">
+          <p><strong>Nombre:</strong> <span id="nombrePersona"></span></p>
+          <p><strong>RUT:</strong> <span id="rutPersona"></span></p>
+          <p><strong>Antecedentes de salud:</strong> <span id="saludPersona"></span></p>
+          <p><strong>Contacto emergencia 1:</strong> <span id="contacto1"></span></p>
+          <p><strong>Contacto emergencia 2:</strong> <span id="contacto2"></span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/jsqr/dist/jsQR.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
